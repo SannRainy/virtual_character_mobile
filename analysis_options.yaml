@@ -1,0 +1,43 @@
+# Menggunakan set aturan standar Flutter yang direkomendasikan Google
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - '**/*.g.dart'
+    - '**/*.freezed.dart'
+    - '**/*.gr.dart'
+    - 'lib/generated_plugin_registrant.dart'
+
+  # Jangan pernah ignore 'unnecessary_null_comparison' di Dart modern.
+
+  errors:
+    invalid_annotation_target: ignore # Sering dibutuhkan jika pakai Freezed/JsonSerializable
+    missing_required_param: error
+    missing_return: error
+    must_be_immutable: error # Widget harus immutable untuk performa
+
+linter:
+  rules:
+    # --- STYLE & FORMATTING ---
+    - prefer_single_quotes # Konsistensi string
+    - require_trailing_commas # WAJIB untuk Flutter. Membuat formatting tree widget rapi.
+    - prefer_relative_imports # Import sesama file dalam lib/ sebaiknya relative
+
+    # --- PERFORMANCE (Sangat Penting untuk UI) ---
+    - prefer_const_constructors # Mengurangi beban Garbage Collector
+    - prefer_const_literals_to_create_immutables
+    - sized_box_for_whitespace # SizedBox lebih ringan daripada Container kosong
+    - use_colored_box # ColoredBox lebih ringan daripada Container dengan warna
+    - avoid_unnecessary_containers # Hapus Container jika hanya membungkus widget tanpa dekorasi
+
+    # --- SAFETY & BEST PRACTICES ---
+    - unawaited_futures # Mencegah "fire-and-forget" async yang tidak disengaja
+    - use_build_context_synchronously # Mencegah crash widget saat mounted check terlewat
+    - avoid_print # Gunakan debugPrint atau Logger, jangan print() biasa
+    - prefer_final_locals # Membantu immutability
+    - unnecessary_this # 'this.' tidak perlu kecuali ada konflik nama
+    - prefer_is_empty # Lebih efisien daripada .length == 0
+    - prefer_is_not_empty
+    - await_only_futures
+    - camel_case_types
+    - file_names
